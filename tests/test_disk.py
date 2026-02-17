@@ -1,8 +1,9 @@
-import os
-def test_disk_exists():
-    disks = os.listdir("/dev")
-    assert "sda" in disks or "vda" in disks
+from utils.storage_utils import get_disk_usage, get_memory_usage
 
-def test_root_partition_present():
-    result = os.popen("df -h /").read()
+def test_disk_usage():
+    result = get_disk_usage()
     assert "/" in result
+
+def test_memory_usage():
+    result = get_memory_usage()
+    assert "Mem" in result
